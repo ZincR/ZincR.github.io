@@ -1,0 +1,1340 @@
+<html>
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
+<link rel="icon" href="../assets/favicon.svg">
+<style type="text/css">
+	body {
+		background-color: #f5f9ff;
+	}
+
+	/* Hide both math displays initially, will display based on JS detection */
+  .mathjax-mobile, .mathml-non-mobile { display: none; }
+
+  /* Show the MathML content by default on non-mobile devices */
+  .show-mathml .mathml-non-mobile { display: block; }
+  .show-mathjax .mathjax-mobile { display: block; }
+
+	.content-margin-container {
+		display: flex;
+		width: 100%; /* Ensure the container is full width */
+		justify-content: left; /* Horizontally centers the children in the container */
+		align-items: center;  /* Vertically centers the children in the container */
+	}
+	.main-content-block {
+		width: 70%; /* Change this percentage as needed */
+    max-width: 1100px; /* Optional: Maximum width */
+		background-color: #fff;
+		border-left: 1px solid #DDD;
+		border-right: 1px solid #DDD;
+		padding: 8px 8px 8px 8px;
+		font-family: Helvetica, Arial, sans-serif;#"Avenir";
+		line-height: 1.5;
+	}
+	.margin-left-block {
+			font-size: 14px;
+			width: 15%; /* Change this percentage as needed */
+			max-width: 130px; /* Optional: Maximum width */
+			position: relative;
+			margin-left: 10px;
+			text-align: left;
+			font-family: Helvetica, Arial, sans-serif;#"Avenir";
+			padding: 5px;
+	}
+	.margin-right-block {
+			font-family: Helvetica, Arial, sans-serif;#"Avenir";
+			font-size: 14px;
+			width: 25%; /* Change this percentage as needed */
+			max-width: 256px; /* Optional: Maximum width */
+			position: relative;
+			text-align: left;
+			padding: 10px;  /* Optional: Adds padding inside the caption */
+	}
+
+	img {
+			max-width: 100%; /* Make sure it fits inside the container */
+			height: auto;
+			display: block;
+			margin: auto;
+	}
+	.my-video {
+			max-width: 100%; /* Make sure it fits inside the container */
+			height: auto;
+			display: block;
+			margin: auto;
+	}
+	/* Hide both video displays initially, will display based on JS detection */
+  .vid-mobile, .vid-non-mobile { display: none; }
+
+  /* Show the video content by default on non-mobile devices */
+  .show-vid-mobile .vid-mobile { display: block; }
+  .show-vid-non-mobile .vid-non-mobile { display: block; }
+
+	a:link,a:visited
+	{
+		color: #0e7862; /*#1367a7;*/
+		text-decoration: none;
+	}
+	a:hover {
+		color: #24b597; /*#208799;*/
+	}
+
+	h1 {
+		font-size: 28px;
+		margin-top: 4px;
+		margin-bottom: 10px;
+	}
+
+	table.header {
+    font-weight: 400;
+    font-size: 17px;
+    flex-grow: 1;
+		width: 70%;
+    max-width: calc(100% - 290px); /* Adjust according to the width of .paper-code-tab */
+	}
+	table td, table td * {
+	    vertical-align: middle;
+	    position: relative;
+	}
+	table.paper-code-tab {
+	    flex-shrink: 0;
+	    margin-left: 8px;
+	    margin-top: 8px;
+	    padding: 0px 0px 0px 8px;
+	    width: 290px;
+	    height: 150px;
+	}
+
+	.layered-paper { /* modified from: http://css-tricks.com/snippets/css/layered-paper/ */
+		box-shadow:
+		        0px 0px 1px 1px rgba(0,0,0,0.35), /* The top layer shadow */
+		        5px 5px 0 0px #fff, /* The second layer */
+		        5px 5px 1px 1px rgba(0,0,0,0.35), /* The second layer shadow */
+		        10px 10px 0 0px #fff, /* The third layer */
+		        10px 10px 1px 1px rgba(0,0,0,0.35); /* The third layer shadow */
+		margin-top: 5px;
+		margin-left: 10px;
+		margin-right: 30px;
+		margin-bottom: 5px;
+	}
+
+	hr {
+    height: 1px; /* Sets the height of the line to 1 pixel */
+    border: none; /* Removes the default border */
+    background-color: #DDD; /* Sets the line color to black */
+  }
+
+	div.hypothesis {
+		width: 80%;
+		background-color: #EEE;
+		border: 1px solid black;
+		border-radius: 10px;
+		-moz-border-radius: 10px;
+		-webkit-border-radius: 10px;
+		font-family: Helvetica, Arial, sans-serif;
+		font-size: 18px;
+		text-align: center;
+		margin: auto;
+		padding: 16px 16px 16px 16px;
+	}
+
+	div.citation {
+    font-size: 0.8em;
+    background-color:#fff;
+    padding: 10px;
+		height: 200px;
+  }
+
+	.fade-in-inline {
+		position: absolute;
+		text-align: center;
+		margin: auto;
+		-webkit-mask-image: linear-gradient(to right,
+																			transparent 0%,
+																			transparent 40%,
+																			black 50%,
+																			black 90%,
+																			transparent 100%);
+		mask-image: linear-gradient(to right,
+																transparent 0%,
+																transparent 40%,
+																black 50%,
+																black 90%,
+																transparent 100%);
+		-webkit-mask-size: 8000% 100%;
+		mask-size: 8000% 100%;
+		animation-name: sweepMask;
+		animation-duration: 4s;
+		animation-iteration-count: infinite;
+		animation-timing-function: linear;
+		animation-delay: -1s;
+	}
+
+	.fade-in2-inline {
+			animation-delay: 1s;
+	}
+
+	.inline-div {
+			position: relative;
+	    display: inline-block; /* Makes both the div and paragraph inline-block elements */
+	    vertical-align: top; /* Aligns them at the top, you can adjust this to middle, bottom, etc., based on your needs */
+	    width: 50px; /* Optional: Adds space between the div and the paragraph */
+	}
+
+	.subfigures {
+	display: flex;
+	justify-content: center;
+	gap: 0.25rem;
+	align-items: flex-start;
+	}
+
+	.subfigure {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	}
+
+	.table-container {
+	margin: 2em auto;
+	overflow-x: auto;
+	}
+
+	.results-table {
+	border-collapse: collapse;
+	margin: 0 auto;
+	font-size: 0.95em;
+	line-height: 1.5;
+	min-width: 700px;
+	}
+
+	.results-table th,
+	.results-table td {
+	padding: 0.6em 1em;
+	text-align: center;
+	white-space: nowrap;
+	}
+
+	.results-table th {
+	font-weight: 600;
+	}
+
+	.results-table th:first-child,
+	.results-table td:first-child {
+	text-align: left;
+	padding-right: 1.5em;
+	}
+
+	.figure {
+		text-align: center;
+	}
+
+
+</style>
+
+	  <title> The Hidden Score: Analyzing Latent Representations in Music VAEs</title>
+      <meta property="og:title" content="The Hidden Score: Analyzing Latent Representations in Music VAEs" />
+			<meta charset="UTF-8">
+  </head>
+
+  <body>
+<p style="max-width:800px;margin:16px auto 0;padding:0 16px;font:16px/1.45 Helvetica,Arial,sans-serif"><a href="../" style="color:inherit">Ning Zhang</a></p>
+
+
+		<div class="content-margin-container">
+				<div class="margin-left-block">
+				</div>
+		    <div class="main-content-block">
+						<table class="header" align=left>
+								<tr>
+									<td colspan=4>
+										<span style="font-size: 32px; font-family: Helvetica, Arial, sans-serif; /* Adds fallbacks */">The Hidden Score: Analyzing Latent Representations in Music VAEs</span>
+									</td>
+								</tr>
+								<tr>
+										<td align=left>
+												<span style="font-size:20px">Ning Zhang</span>
+										</td>
+										<td align=left>
+												<span style="font-size:20px">Matthew Zhao</span>
+										</td>
+										<td align=left>
+												<span style="font-size:20px">Jeffrey Kwon</span>
+										</td>
+								<tr>
+									<td colspan=4 align=left><span style="font-size:18px">(Final project for 6.7960, MIT Fall 2025)</span></td>
+								</tr>
+						</table>
+					</div>
+					<div class="margin-right-block">
+					</div>
+		</div>
+
+		<div class="content-margin-container" id="intro">
+				<div class="margin-left-block">
+          <!-- table of contents here -->
+          <div style="position:fixed; max-width:inherit; top:max(20%,120px)">
+              <b style="font-size:16px">Outline</b><br><br>
+              <a href="#intro">Introduction</a><br><br>
+              <a href="#related_works">Related Works</a><br><br>
+			  <a href="#common_methods">Common Methods: Dataset</a><br><br>
+			  <a href="#mr_pianorollvae">Model 1: PianoRollVAE</a><br><br>
+			  <a href="#mr_artvae">Model 2: ARTVAE</a><br><br>
+			  <a href="#mr_musicvae">Model 3: MusicVAE</a><br><br>
+              <a href="#discussion"> Discussion</a><br><br>
+          </div>
+				</div>
+		    <div class="main-content-block">
+            <!--You can embed an image like this:-->
+            <!-- <img src="./images/your_image_here.png" width=512px/> -->
+		    </div>
+		    <div class="margin-right-block">
+						<!-- Caption for the image. -->
+		    </div>
+		</div>
+
+    <div class="content-margin-container" id="intro">
+				<div class="margin-left-block">
+				</div>
+		    <div class="main-content-block">
+				<h1>Introduction</h1>
+				<p>
+					Although deep generative models have increased in their capabilities, we still don’t have a clear understanding of their internal learned representations <a href="#ref_1">[1]</a>.
+					Especially for musical models, attempting to interpret learned representations of musical melodies through music theory can be challenging. 
+					Yet, the inherent structure of music affords some help when studying latent variable models; 
+					these models are able to capture the underlying structure and patterns of data (i.e., for this project, musical excerpts) <a href="#ref_2">[2]</a>. 
+					After compressing a musical excerpt into a latent space, this latent space can function as a sort of map that captures this structure <a href="#ref_3">[3]</a>. 
+					As is, however, latent spaces are limited in their empirical investigation. We thus ask a more directed question: 
+					<em>what information is actually encoded in the latent space of a symbolic-music VAE, 
+					and how robust is that information under careful evaluation?</em>
+				</p>
+
+				<p>
+					To this end, we study musical excerpts from classical music. 
+					Not only is there a frequent lack of accompanied vocals in this genre, making it easier to study musical structure without also having to consider the intricacies of (sung) speech, 
+					but the genre also offers rich data for analyzing stylistic and tonal structure. In particular, the distinct styles of composers such as Bach, Mozart, Chopin, and Debussy span unique patterns including melodic conventions and rhythmic tendencies. 
+					If a learned representation is able to capture musical structure beyond dataset artifacts, then the model’s internal representations of these musical excerpts should enable us to decode composers’ identities from them. 
+					Moreover, these representations may also capture information about key (in this project, the starting note of the defining scale) and mode (in this project, either the Ionian or Aeolian mode, corresponding to the major or natural minor scales, respectively) if broader tonal properties of music are encoded.
+				</p>
+
+				<p>
+					We hypothesize that for three models - one pretrained model (MusicVAE <a href="#ref_4">[4]</a>) and two new VAE models which we name PianoRollVAE (a CNN-based VAE that processes each MIDI file as a 2D image-like piano roll) and ARTVAE (an autoregressive transformer VAE that runs on tokenized MIDI files) - their latent spaces contain structure that is both interpretable and measurable, extending beyond mere use for reconstructing music. 
+					This hypothesis can be split into three, more detailed, sub-hypotheses:
+				</p>
+
+				<ol>
+					<i>
+						<li>Composer styles are linearly decodable from latent representations.</li>
+						<li>
+							Tonal attributes such as the key of the excerpt can be recovered from the representations. As for mode, this signal may be weaker or ambiguous depending on the length of the musical excerpt.
+						</li>
+						<li>
+							Different VAE architectures have different capabilities in encoding latent space representations, aligned with their structural properties. 
+							<!-- We discuss this in further detail especially in the <a href="#discussion">Discussion</a> section. -->
+						</li>
+					</i>
+				</ol>
+			</div>
+		    <div class="margin-right-block">
+				<!-- Margin note that clarifies some detail #main-content-block for intro section. -->
+		    </div>
+		</div>
+
+		<div class="content-margin-container" id="related_works">
+				<div class="margin-left-block">
+				</div>
+		    <div class="main-content-block">
+				<h1>Related Works</h1>
+				<p>
+					Representation learning for music can be split into two main approaches. 
+					The first is the <i>symbolic</i> approach (i.e., involving notes/events/MIDI-like structures). 
+					Symbolic models have internal states that map to discrete musical concepts such as pitch, rhythm, and meter <a href="#ref_5">[5]</a>. 
+					The second approach is the <i>audio-domain</i> approach (i.e., involving waveforms or compressed audio codes). 
+					Audio-domain models can better capture nuances such as timbre but bring additional challenges for interpretability <a href="#ref_6">[6]</a>. 
+					In this project we worked with symbolic models, where the discrete musical concepts lend themselves more naturally to interpretable representations <a href="#ref_1">[1]</a>.
+				</p>
+
+				<!-- Insert a few sentences about the VAEs we work with here, especially the salient assumptions we make when implementing our project. -->
+				<p>
+					A key model for our work was the pretrained model MusicVAE, which introduced a hierarchical latent vector model that could better capture long-term musical structure and address the posterior collapse problem. 
+					The VAE demonstrated improved reconstruction, sampling, and interpolation in symbolic music, suggesting that its latent space is well suited for interpretability analysis <a href="#ref_4">[4]</a>.
+					We aim to extend this idea, shifting the focus from generation quality to what can be measured and decoded from the learned representations in a controlled classical-melody setting.
+				</p>
+
+				<p>
+					Beyond MusicVAE, other works target interpretability and disentanglement in learned music representations. 
+					For example, Wang et al. <a href="#ref_7">[7]</a> proposed a VAE framework that disentangled both chord (tonality) and texture (style) for controllable music generation, demonstrating that latents deliberately structured by a model’s architecture can represent musically meaningful factors. 
+					This prior work motivates our hypothesis that generative models can implicitly encode musical excerpts so that latent dimensions correspond to real musical concepts.
+				</p>
+
+				<p>
+					Whether through latent traversals <a href="#ref_8">[8]</a> where one latent dimension is varied, or through dimensionality-reduction visualizations (<a href="#ref_8">[8]</a>, <a href="#ref_9">[9]</a>, <a href="#ref_10">[10]</a>), 
+					prior work on visualization and probing methods for audio and symbolic music models shows the utility of such approaches. 
+					These studies motivate our use of 2D visualizations afforded by methods like PCA (Principal Component Analysis), UMAP (Uniform Manifold Approximation and Projection), and LDA (Linear Discriminant Analysis). 
+					However, we explicitly note a caveat: <i>2D visualization alone is insufficient to make strong claims about representations</i>.
+				</p>
+
+				<p>
+					Relevant to our questions about tonality, Carvalho & Bernardes <a href="#ref_3">[3]</a> assessed whether latent spaces of tonal music reflect constructs such as the circle of fifths (the arrangement of the twelve chromatic notes so that neighboring notes are separated by a perfect fifth) and tonal hierarchies. 
+					Their findings motivate our decision to probe both <em>key tonic</em> and <em>modality</em> alongside composer style, supporting the investigation of whether latents carry sufficient evidence for robust decoding of both stylistic and tonal attributes.
+				</p>
+
+				<p>
+					<i>
+					Our project addresses the gap at the intersection of these prior works: we systematically test what the latent spaces of three pretrained VAE models encode about classical melodies. 
+					</i>
+					This framing shifts the focus away from the oft-repeated claim that “latent spaces look clustered”, a narrative tied to the overreliance on low-dimensional projections, toward a more rigorous and thoughtful analysis of learned representations.
+				</p>
+
+			<!-- <center>
+				<math xmlns="http://www.w3.org/1998/Math/MathML">
+				<mrow>
+					<mrow>
+					<mo>&#x2202;</mo>
+					<mi>y</mi>
+					</mrow>
+					<mo>/</mo>
+					<mrow>
+					<mo>&#x2202;</mo>
+					<mi>x</mi>
+					</mrow>
+				</mrow>
+				<mo>=</mo>
+				<mi>x</mi>
+				</math>
+			</center> -->
+			<!-- <br> -->
+			<!-- It's probably best to ask an LLM to help do the web
+			formatting for math. You can tell it "convert this latex equation into MathML: $$\frac{\partial dy}{\partial dx} = x$$"
+			But it took me a few tries. So, if you get frustrated, you can embed an image of the equation, or use other packages for
+			rendering equations on webpages. -->
+		    </div>
+		    <div class="margin-right-block" style="transform: translate(0%, -100%);"> <!-- you can move the margin notes up and down with translate -->
+          		<!-- Interestingly, Plato also asked if X does Y, in <a href="#ref_1">[1]</a>. -->
+		    </div>
+		</div>
+
+		<div class="content-margin-container" id="common_methods">
+				<div class="margin-left-block">
+				</div>
+		    <div class="main-content-block">
+						<h1>Common Methods: Dataset</h1>
+						The dataset used to train both of the models is GiantMIDI-Piano. 
+						It is a large-scale collection of classical piano performances automatically transcribed from high-quality YouTube recordings using a state-of-the-art piano transcription system. 
+						It contains over 10,000 MIDI files spanning works by more than 2,000 composers, and it provides a rich set of piano music with detailed note-level timing, pitch, and velocity information <a href="#ref_11">[11]</a>.
+
+		    </div>
+		    <div class="margin-right-block">
+		    </div>
+		</div>
+
+		<div class="content-margin-container" id="mr_pianorollvae">
+				<div class="margin-left-block">
+				</div>
+		    <div class="main-content-block">
+						<h1>Model 1: PianoRollVAE</h1>
+						<section>
+							<p>
+							We first present our study on PianoRollVAE, a CNN-based model built some scratch and trained using the GiantMIDI-Piano dataset.
+							</p>
+						<h2>Methods</h2>
+	
+						<section>
+							<h3>Representing Music as Piano-Roll Images</h3>
+							<p>
+							The PianoRollVAE operates on a 2D representation of symbolic music: <b>the piano roll</b>.
+							Each MIDI file is converted into a grid where pitch spans the full 88-key piano range,
+							and time is sampled at a fixed rate. Each binary cell indicates whether a note is active.
+							</p>
+							<p>
+							The preprocessing pipeline loads the MIDI file, constructs a dense velocity matrix,
+							clips it to 88 pitches, binarizes note activity, and crops or pads sequences to a fixed
+							temporal length. This produces uniform <i>image-like</i> tensors of shape (1, 88, 128),
+							which form the input.
+							</p>
+						</section>
+
+						<section>
+							<h3>Model Architecture: A Convolutional VAE</h3>
+							<p>
+							The model follows a convolutional VAE structure adapted to piano-roll data.
+							The encoder applies multiple convolutional layers that <b>progressively downsample</b>
+							the 2D input while increasing feature depth. The final feature map is flattened
+							and passed through linear layers to obtain mean and log-variance vectors for a
+							Gaussian latent.
+							</p>
+							<p>
+							A reparameterization step samples a latent vector by perturbing the mean with
+							scaled Gaussian noise. The latent bottleneck uses a 64-dimensional representation,
+							with the mean vector serving as a fixed embedding.
+							</p>
+							<p>
+							The decoder mirrors the encoder: a linear layer expands the latent vector into a
+							shaped feature map, which is then <b>upsampled through transposed convolutions</b> until
+							it matches the original piano-roll resolution. The output is a set of note activation
+							probabilities compared to the binary input roll.
+							</p>
+						</section>
+
+						<section>
+							<h3>Objective: A Controlled ELBO</h3>
+							<p>
+							Training optimizes the Evidence Lower Bound (ELBO), which combines <b>binary
+							cross-entropy reconstruction loss</b> and <b>KL divergence</b> to a unit Gaussian prior.
+							Without regularization, the model is prone to latent collapse.
+							</p>
+							<p>
+							To mitigate this, three techniques are used: clamping log-variance values,
+							introducing a free-bits threshold to enforce minimum KL per sample, and applying
+							a β-annealing schedule that gradually increases KL weight during early epochs.
+							</p>
+						</section>
+
+						<section>
+							<h3>Training</h3>
+							<p>
+							The model is trained on 5,000 MIDI files randomly sampled from GiantMIDI-Piano.
+							Training uses shuffled batches, the Adam optimizer, a learning rate of 10<sup>-4</sup>,
+							and runs for 30 epochs. The resulting model reconstructs short piano-roll segments
+							with reasonable fidelity.
+							</p>
+						</section>
+						
+						<h2>Results</h2>
+						<section>
+							<h3>Reconstructing Music From Latents</h3>
+							<p>
+				/			Reconstruction quality is evaluated by encoding a MIDI excerpt into a piano roll,
+							passing it through the encoder and decoder, and converting the output probabilities
+							back into a piano roll.
+							</p>
+							<p>
+							Reconstructed samples of <em>Alla Marcia, Canzonetta und Scherzo, Op. 42</em> by
+							Adolf Jensen capture overall contour and pitch distribution, though fine-grained
+							details are simplified (<a href="#figure1.1">Figure 1.1</a>).
+							</p>
+
+							<figure class="figure" id="figure1.1">
+								<img src="./images/pianorollvae/Figure 1.png" alt="Example piano-roll representation" width=700px>
+								<figcaption><b>Figure 1.1</b></figcaption>
+							</figure>
+						
+
+						</section>
+
+						<section>
+							<h3>Systematic Probing of Latent Space</h3>
+							<p>
+							Two latent dimensions are varied across a grid while all other dimensions are fixed
+							at zero. Decoding these points yields a grid of piano rolls.
+							</p>
+							<p>
+							<b>Note density</b> and <b>average pitch</b> are visualized as heatmaps (<a href="#figure1.2">Figure 1.2</a>), both varying smoothly
+							along latent directions. This indicates that the latent space encodes coarse but
+							meaningful musical factors.
+							</p>
+
+
+							<figure class="figure" id="figure1.2">
+								<div class="subfigures">
+									<figure class="subfigure">
+									<img src="./images/pianorollvae/Figure 2a.png" width=300px>
+									<figcaption></figcaption>
+									</figure>
+									<figure class="subfigure">
+									<img src="./images/pianorollvae/Figure 2b.png" width=300px>
+									<figcaption></figcaption>
+									</figure>
+								</div>
+								<figcaption>
+									<b>Figure 1.2</b>
+								</figcaption>
+							</figure>
+
+						</section>
+
+						<section>
+							<h3>Composer Style in Latent Space</h3>
+							<p>
+							Eight composers from GiantMIDI-Piano are encoded into latent vectors, and <b>Linear
+							Discriminant Analysis (LDA)</b> projects the 64-dimensional latent means into two
+							dimensions for visualization.
+							</p>
+							<p>
+							A <b>logistic regression classifier</b> trained on latent vectors achieves 30% composer
+							classification accuracy, exceeding the 12.5% chance level. Liszt and Bach show
+							stronger recall, while Debussy and Schumann remain less distinguishable.
+							</p>
+							<p>
+							A <b>k-nearest neighbors classifier</b> applied to the 2D LDA projection reaches approximately
+							0.443 accuracy, indicating partial but limited composer clustering in latent space. (<a href="#figure1.3">Figure 1.3</a>)
+							</p>
+
+							<figure class="figure" id="figure1.3">
+								<img src="./images/pianorollvae/Figure 3a.png" width=600px>
+								<figcaption></figcaption>
+							</figure>
+
+							<figure class="figure">
+								<div class="subfigures">
+									<figure class="subfigure">
+									<img src="./images/pianorollvae/Figure 3b.png" width=400px>
+									<figcaption></figcaption>
+									</figure>
+									<figure class="subfigure">
+									<img src="./images/pianorollvae/Figure 3c.png" width=500px>
+									<figcaption></figcaption>
+									</figure>
+								</div>
+								<figcaption>
+									<b>Figure 1.3</b>
+								</figcaption>
+							</figure>
+						</section>
+
+
+						</section>
+
+		    </div>
+			<!-- <div class="margin-right-block" style="transform: translate(0%, +0%);">
+					<strong>Figure 1.</strong> Example piano-roll representation used as model input.
+							Time progresses horizontally and pitch vertically.
+		    </div>
+
+			<div class="margin-right-block" style="transform: translate(-100%, +750%);">
+					<strong>Figure 2.</strong> Example piano-roll representation used as model input.
+							Time progresses horizontally and pitch vertically.
+		    </div> -->
+		</div>
+
+		<div class="content-margin-container" id="mr_artvae">
+				<div class="margin-left-block">
+				</div>
+		    <div class="main-content-block">
+						<h1>Model 2: ARTVAE</h1>
+						<section>
+							<p>
+								We now present our study on ARTVAE, an autoregressive transformer-based model built from scrach and trained with the GiantMIDI-Piano dataset.
+							</p>
+							<h2>Methods</h2>
+							<section>
+								<h3>Representing Music as Symbolic Tokens</h3>
+								<p>
+								Unlike PianoRollVAE, ARTVAE operates on symbolic music tokens using the <b>REMI</b>
+								representation. Each MIDI file is converted into a sequence of tokens encoding
+								pitch, duration, positional information, and structural boundaries.
+								</p>
+								<p>
+								To simplify modeling, several musical elements such as tempo, time signatures,
+								and pedal events are excluded. The dataset is pre-tokenized: each MIDI file is
+								converted once into a JSON token sequence. Sequences are then padded or randomly
+								cropped to a fixed length of 512 tokens, producing uniform one-dimensional arrays
+								suitable for Transformer-based modeling.
+								</p>
+							</section>
+
+							<section>
+								<h3>Model Architecture: An Autoregressive Transformer VAE</h3>
+								<p>
+								The encoder embeds the token sequence into continuous vectors and adds <b>positional
+								embeddings</b>. A multi-layer Transformer encoder processes the embedded tokens using
+								<b>self-attention</b>, enabling the model to learn long-range dependencies across the
+								sequence.
+								</p>
+								<p>
+								A masking mechanism prevents PAD tokens from influencing the representation.
+								Encoder activations are mean-pooled over all non-PAD positions and projected into
+								mean and log-variance vectors, defining a 64-dimensional Gaussian latent
+								distribution <em>q(z&#124;x)</em>. Sampling is performed by adding Gaussian noise
+								scaled by the latent standard deviation to the mean.
+								</p>
+								<p>
+								The decoder is an autoregressive Transformer that predicts tokens sequentially.
+								During training, teacher forcing supplies the prefix tokens. Positional embeddings
+								are added on the decoder side, and a causal attention mask ensures that each token
+								attends only to previous positions.
+								</p>
+								<p>
+								The latent vector <em>z</em> is projected into a memory representation that the
+								decoder attends to in addition to the token prefix. This cross-attention mechanism
+								injects global context, allowing the latent space to modulate the generative
+								process. A final linear layer maps decoder outputs to vocabulary logits.
+								</p>
+							</section>
+
+							<section>
+								<h3>Objective: A Controlled ELBO</h3>
+								<p>
+								The same ELBO formulation used in PianoRollVAE is applied: token-level
+								cross-entropy reconstruction loss combined with KL divergence. Free bits,
+								log-variance clamping, and β-annealing are used to prevent KL collapse and
+								encourage the latent space to encode meaningful musical information.
+								</p>
+							</section>
+
+							<section>
+								<h3>Training</h3>
+								<p>
+								Training uses the Adam optimizer with a learning rate of 10<sup>-3</sup>,
+								gradient-norm clipping, and runs for 20 epochs. Transformer models converge
+								faster than convolutional architectures due to stronger inductive structure
+								over sequential data.
+								</p>
+							</section>
+
+							<h2>Results</h2>
+							<section>
+								<h3>Reconstructing Music From Latents</h3>
+								<p>
+								A real MIDI snippet is tokenized and passed through the VAE to produce a
+								reconstructed token sequence. After conversion back to MIDI, the reconstruction
+								preserves overall density, register, and phrasing, while fine-grained details
+								such as ornamentation and expressive timing are smoothed.
+								</p>
+								<p>
+								An example is shown using <em>Fantaisie brillante sur “Don Juan”</em> by
+								Laybach, demonstrating that the model captures global musical character despite
+								imperfect local accuracy (<a href="#figure2.1">Figure 2.1</a>).
+								</p>
+
+								<figure class="figure" id="figure2.1">
+									<img src="./images/artvae/Figure 4.png" width=750px>
+								<figcaption><b>Figure 2.1</b></figcaption>
+								</figure>
+							</section>
+
+							<section>
+								<h3>Systematic Probing of Latent Space</h3>
+								<p>
+								Similar to PianoRollVAE, latent vectors are sampled by fixing all but two
+								dimensions and generating autoregressive, non–teacher-forced sequences for
+								each point on a grid.
+								</p>
+								<p>
+								Each decoded sequence is analyzed in terms of <b>note density</b> and <b>average pitch</b>.
+								The resulting patterns exhibit non-linear hotspots rather than smooth
+								gradients, indicating that the Transformer latent space encodes tonal and
+								temporal characteristics in a highly expressive manner (<a href="#figure2.2">Figure 2.2</a>).
+								</p>
+								<figure class="figure" id="figure2.2">
+									<img src="./images/artvae/Figure 5.png" width=750px>
+								<figcaption><b>Figure 2.2</b></figcaption>
+								</figure>
+							</section>
+
+							<section>
+								<h3>Composer Style in Latent Space</h3>
+								<p>
+								Latent means extracted from the eight-composer subset are projected into
+								two dimensions using <b>Linear Discriminant Analysis (LDA)</b>. Compared to
+								PianoRollVAE, clearer stylistic clustering emerges, particularly for
+								composers such as Liszt, Bach, and Chopin.
+								</p>
+								<p>
+								<b>A logistic regression classifier</b> trained on the latent embeddings achieves
+								0.41 accuracy, significantly above chance. Performance is strongest for
+								Liszt and Bach, reflecting both stronger stylistic signatures and larger
+								representation in the dataset. Debussy, Beethoven, and Schumann remain more
+								difficult to distinguish due to sparse data and stylistic overlap.
+								</p>
+								<p>
+								The macro-F1 score of 0.34 versus a weighted F1 of 0.42 indicates bias toward
+								frequent composers. A <b>k-nearest neighbors</b> classifier applied to the 2D LDA
+								projection achieves approximately 0.443 accuracy, confirming that composer-
+								related structure is stronger and more separable than in the PianoRollVAE. (<a href="#figure2.3">Figure 2.3</a>)
+								</p>
+
+								<figure class="figure" id="figure2.3">
+									<img src="./images/artvae/Figure 6a.png" width=600px>
+									<figcaption></figcaption>
+								</figure>
+
+								<figure class="figure">
+									<div class="subfigures">
+										<figure class="subfigure">
+										<img src="./images/artvae/Figure 6b.png" width=400px>
+										<figcaption></figcaption>
+										</figure>
+										<figure class="subfigure">
+										<img src="./images/artvae/Figure 6c.png" width=400px>
+										<figcaption></figcaption>
+										</figure>
+									</div>
+									<figcaption>
+										<b>Figure 2.3</b>
+									</figcaption>
+								</figure>
+							</section>
+						</section>
+
+		    </div>
+		    <div class="margin-right-block">
+		    </div>
+		</div>
+
+		<div class="content-margin-container" id="mr_musicvae">
+				<div class="margin-left-block">
+				</div>
+		    <div class="main-content-block">
+				
+            			<h1>Model 3: MusicVAE</h1>
+					
+						<section>
+  <p>
+    We next analyze the pretrained MusicVAE. Unlike our newly trained
+    PianoRollVAE and ARTVAE models, MusicVAE is treated here as a <i>frozen feature extractor</i>:
+    we do not fine-tune the encoder or decoder. Instead, we probe the representations that
+    the official Magenta checkpoints learn for short (2-bar) and longer (16-bar) melodic
+    contexts. <a href="#figure3.1">Figure 3.1</a> summarizes the overall pipeline and where MusicVAE fits into our
+    broader interpretability framework.
+  </p>
+
+  <figure class="figure" id="figure3.1">
+		<img src="./images/musicvae/methods-diagram.png" width=750px>
+	<figcaption><b>Figure 3.1</b></figcaption>
+  </figure>
+<h2>Methods</h2>
+  <h3>Dataset and segmentation</h3>
+  <p>
+    For MusicVAE probing, we use the <b>MAESTRO v3.0.0</b> dataset and restrict to four
+    well-represented composers—Bach, Mozart, Chopin, and Debussy—using the
+    <code>canonical_composer</code> field. Each MIDI file is treated as a single piece and serves
+    as the basic grouping unit for cross-validation. Symbolic segments are extracted with
+    Magenta’s data converters: for the 2-bar model we use <code>cat-mel_2bar_big</code>, which converts
+    each piece’s <code>NoteSequence</code> into fixed-length, overlapping 2-bar melodic excerpts, and for the
+    16-bar model we use <code>hierdec-mel_16bar</code>, which yields fixed-length 16-bar melodies.
+    Each segment is stored with its <code>NoteSequence</code>, composer label, piece identity
+    (<code>midi_path</code>), and segment index.
+  </p>
+  <p>
+    This dataset choice intentionally differs from the training corpus for our new models:
+    here we focus on a clean, standardized benchmark to isolate what the pretrained MusicVAE
+    already encodes in a controlled classical-melody setting.
+  </p>
+
+  <h3>Transposition augmentation for balanced evaluation</h3>
+  <p>
+    To reduce key-distribution confounds and strengthen statistical power, we apply systematic
+    transposition augmentation. For each segment, we create transposed copies for semitone offsets
+    <code>k ∈ {-5, …, +6}</code>, dropping notes that would fall outside the MIDI range. All augmented copies
+    inherit the same composer and piece identity and are tagged with their shift <code>k</code>. We then
+    downsample to a fixed maximum number of segments per composer (using a fixed random seed)
+    to obtain balanced, augmented datasets for each segment length.
+  </p>
+
+  <h3>Inferring tonal labels</h3>
+  <p>
+    Tonal labels are inferred directly from each (augmented) segment using a
+    <b>Krumhansl–Kessler key-profile</b> method. For each segment we compute a duration-weighted
+    pitch-class histogram over C…B and correlate it with major and minor key profiles across all
+    candidate tonics. This yields inferred labels for <b>key tonic</b>, <b>mode</b>, and a combined
+    <b>key+mode</b> name. We define a confidence score from the gap between the best and second-best
+    profile matches and keep only segments marked <code>key_valid = True</code> for tonal-decoding analyses.
+  </p>
+
+  <h3>Extracting MusicVAE latents</h3>
+  <p>
+    For each configuration (2-bar and 16-bar) we load the official Magenta checkpoint and encode
+    each segment <code>NoteSequence</code> into a latent vector <code>z</code> using batched calls to
+    <code>model.encode</code>. In our runs, the latent dimensionality is <code>d = 512</code>. These latent vectors are
+    aligned with segment-level metadata (composer, inferred tonal labels, and piece identity),
+    forming the feature matrix used for all downstream probing and visualization.
+  </p>
+
+  <h3>Linear probing and leakage-resistant evaluation</h3>
+  <p>
+    We probe four types of information: composer style (4-way), key tonic (12-way on valid
+    segments), key+mode (up to 24-way via inferred key names), and mode (binary major/minor
+    on valid segments). For all tasks we use a simple linear probe: a <code>StandardScaler</code> followed by
+    L2-regularized multinomial logistic regression with <code>max_iter = 3000</code>. We do not tune
+    hyperparameters; our goal is to assess <i>linear decodability</i> rather than maximize task accuracy.
+  </p>
+  <p>
+    A critical implementation detail is evaluation leakage. A naive KFold split over segments
+    permits overlapping segments from the same piece—and their transpositions—to appear in both
+    train and test, inflating performance. All reported results therefore use <b>GroupKFold</b> with
+    piece-level groups defined by <code>midi_path</code>, so each split partitions pieces rather than segments.
+    We additionally run label permutation tests; true accuracies lie well above permuted baselines,
+    supporting that the signals are not artifacts of the pipeline.
+  </p>
+
+  <h3>Visualization and qualitative checks</h3>
+  <p>
+    Visualization serves as supporting evidence rather than the primary claim. We project latent
+    vectors into two dimensions using PCA for global structure and <b>Linear Discriminant Analysis (LDA)</b>
+    for label-aware views. For each class we compute empirical means and overlay covariance ellipses
+    to reveal whether linearly decodable labels also form visibly distinct clusters. These results are
+    shown for inferred key+mode in <a href="#figure9">Figure 3.2</a> and for composer and mode in Figures <a href="#figure10">10</a> and <a href="#figure11">11</a>.
+  </p>
+  <p>
+    To connect latent structure to listening, we also construct <b>latent walks</b> between the two most
+    separated composer centroids in raw latent space, decode short melodies along this path with the
+    pretrained decoder, and render audio. While qualitative, these walks provide an intuitive sanity
+    check that movement in latent space can correspond to perceptible stylistic change rather than
+    arbitrary noise.
+  </p>
+
+
+<figure class="figure" id="figure-latent-walk-audio">
+  <div class="table-container">
+    <table class="results-table">
+      <caption style="caption-side: bottom; padding-top: 0.6em;">
+        <b>Audio:</b> Latent walk audio (Debussy to Bach)
+      </caption>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Audio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0</td>
+          <td>
+            <audio controls preload="metadata" style="width: 100%;">
+              <source src="./images/musicvae/debussy-bach-0.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>
+            <audio controls preload="metadata" style="width: 100%;">
+              <source src="./images/musicvae/debussy-bach-1.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <audio controls preload="metadata" style="width: 100%;">
+              <source src="./images/musicvae/debussy-bach-2.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>
+            <audio controls preload="metadata" style="width: 100%;">
+              <source src="./images/musicvae/debussy-bach-3.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>
+            <audio controls preload="metadata" style="width: 100%;">
+              <source src="./images/musicvae/debussy-bach-4.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+<h2>Results</h2>
+  <h3>Composer style is robustly decodable</h3>
+  <p>
+    <a href="#figure8">Table 1</a> summarizes our core linear-probe results. We find clear evidence that MusicVAE latents
+    carry musically meaningful information beyond reconstruction. Composer identity is reliably
+    decodable under leakage-resistant GroupKFold evaluation, with a strong dependence on temporal
+    context. The 2-bar model achieves <i>0.350 ± 0.015</i> accuracy (chance 0.25), while the 16-bar model
+    reaches <b>0.512 ± 0.025</b>. This improvement is consistent with the clearer separation visible in
+    the 16-bar composer LDA projection (<a href="#figure10">Figure 3.3</a>).
+  </p>
+
+  <figure class="figure" id="figure8">
+		<div class="table-container">
+		<table class="results-table">
+			<thead>
+			<tr>
+				<th>Task</th>
+				<th>Chance</th>
+				<th>2-bar acc (mean ±)</th>
+				<th>2-bar z</th>
+				<th>16-bar acc (mean ±)</th>
+				<th>16-bar z</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+				<td>Composer (4-way)</td>
+				<td>0.250</td>
+				<td>0.350 ± 0.015</td>
+				<td>6.667</td>
+				<td>0.512 ± 0.025</td>
+				<td>10.480</td>
+			</tr>
+			<tr>
+				<td>Key tonic (12-way, valid keys)</td>
+				<td>0.083</td>
+				<td>0.210 ± 0.007</td>
+				<td>18.095</td>
+				<td>0.351 ± 0.014</td>
+				<td>19.119</td>
+			</tr>
+			<tr>
+				<td>Key+mode (up to 24-way, valid keys)</td>
+				<td>0.042</td>
+				<td>0.139 ± 0.004</td>
+				<td>24.333</td>
+				<td>0.277 ± 0.008</td>
+				<td>29.417</td>
+			</tr>
+			<tr>
+				<td>Mode (major vs minor)</td>
+				<td>0.500</td>
+				<td>0.490 ± 0.019</td>
+				<td>-0.526</td>
+				<td>0.544 ± 0.007</td>
+				<td>6.286</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+		<figcaption><b>Table 1</b></figcaption>
+	</figure>
+
+	<br></br>
+
+	<figure class="figure" id="figure9">
+	<div class="subfigures">
+		<figure class="subfigure">
+		<img src="./images/musicvae/16-bar-key+mode-lda.png" width=500px>
+		<figcaption></figcaption>
+		</figure>
+		<figure class="subfigure">
+		<img src="./images/musicvae/16-bar-key+mode-lda-centroids.png" width=500px>
+		<figcaption></figcaption>
+		</figure>
+	</div>
+	<figcaption>
+		<b>Figure 3.2</b>
+	</figcaption>
+
+	<br></br>
+	
+</figure>  
+
+	<figure class="figure" id="figure10">
+		<img src="./images/musicvae/16-bar-composers-lda.png" width=600px>
+		<figcaption><b>Figure 3.3</b></figcaption>
+	</figure>
+  <p>
+    Importantly, stylistic boundaries are not uniformly sharp. Debussy and Chopin show noticeably
+    greater overlap than Bach and Mozart, matching the higher confusion between these two composers
+    in the row-normalized confusion matrix (<a href="#figure12">Figure 3.5</a>). This pattern suggests that the latent space
+    contains a genuine, linearly accessible style axis, but that stylistic proximity and limited
+    excerpt length can blur separability at short horizons.
+  </p>
+
+  <h3>Tonal attributes show strong latent organization</h3>
+  <p>
+    Tonal properties are also recoverable from MusicVAE latents. For valid-key segments, key-tonic
+    decoding is above chance for both models: the 2-bar encoder achieves <i>0.210 ± 0.007</i> versus
+    chance 0.083, while the 16-bar encoder rises to <i>0.351 ± 0.014</i>. Key+mode classification is
+    even more diagnostic of structured latent geometry, reaching <i>0.139 ± 0.004</i> (chance ≈ 0.042)
+    for 2-bar and <i>0.277 ± 0.008</i> for 16-bar (<a href="#figure8">Table 1</a>).
+  </p>
+  <p>
+    The qualitative LDA views reinforce these effects. The inferred key+mode plots and centroid
+    visualizations in <a href="#figure9">Figure 3.2</a> reveal an emergent geometry that appears to respect tonal similarity:
+    keys sharing more pitch content cluster nearer one another, while more distant keys are
+    separated. The confusion matrices in <a href="#figure12">Figure 3.5</a> echo this structure, with systematic confusions
+    between tonally adjacent labels.
+  </p>
+
+  <h3>Mode alone is weak at short timescales</h3>
+  <p>
+    In contrast, isolating mode (major vs. minor) is challenging. The 2-bar model is essentially
+    at chance with <i>0.490 ± 0.019</i>, aligning with the highly overlapping 2D distributions suggested
+    by the mode LDA plot. The 16-bar model improves modestly to <i>0.544 ± 0.007</i> (<a href="#figure8">Table 1</a>), which
+    clears chance but still reflects substantial overlap (<a href="#figure11">Figure 3.4</a>). This supports the idea that
+    mode may be more context-dependent and harder to infer robustly from short melodic excerpts.
+  </p>
+
+  <figure class="figure" id="figure11">
+	<img src="./images/musicvae/16-bar-mode-lda.png" width=600px>
+	<figcaption><b>Figure 3.4</b></figcaption>
+	</figure>
+
+  <p>
+    Taken together, MusicVAE exhibits interpretable latent structure that is both <b>measurable</b> and
+    <b>robust under leakage-resistant evaluation</b>. Composer style is strongly encoded and becomes
+    substantially clearer with longer (16-bar) context. Tonal attributes—especially key+mode—are
+    reliably recoverable and appear to preserve meaningful similarity relationships in the latent
+    geometry, as suggested by Figures <a href="#figure9">9</a> and <a href="#figure12">12</a>. Mode alone remains difficult to isolate at short
+    horizons, with only weak evidence of separability even at 16 bars. These results position the
+    pretrained MusicVAE latent space as a meaningful representational substrate for classical
+    melodic style and tonality, while clarifying the limits of short-context melody latents.
+  </p>
+</section>
+						<!-- <figure class="figure">
+								<img src="./images/musicvae/methods-diagram.png" width=750px>
+							<figcaption><b>Figure 7</b></figcaption>
+						</figure> -->
+
+						<!-- <figure class="figure">
+							<div class="table-container">
+							<table class="results-table">
+								<thead>
+								<tr>
+									<th>Task</th>
+									<th>Chance</th>
+									<th>2-bar acc (mean ±)</th>
+									<th>2-bar z</th>
+									<th>16-bar acc (mean ±)</th>
+									<th>16-bar z</th>
+								</tr>
+								</thead>
+								<tbody>
+								<tr>
+									<td>Composer (4-way)</td>
+									<td>0.250</td>
+									<td>0.350 ± 0.015</td>
+									<td>6.667</td>
+									<td>0.512 ± 0.025</td>
+									<td>10.480</td>
+								</tr>
+								<tr>
+									<td>Key tonic (12-way, valid keys)</td>
+									<td>0.083</td>
+									<td>0.210 ± 0.007</td>
+									<td>18.095</td>
+									<td>0.351 ± 0.014</td>
+									<td>19.119</td>
+								</tr>
+								<tr>
+									<td>Key+mode (up to 24-way, valid keys)</td>
+									<td>0.042</td>
+									<td>0.139 ± 0.004</td>
+									<td>24.333</td>
+									<td>0.277 ± 0.008</td>
+									<td>29.417</td>
+								</tr>
+								<tr>
+									<td>Mode (major vs minor)</td>
+									<td>0.500</td>
+									<td>0.490 ± 0.019</td>
+									<td>-0.526</td>
+									<td>0.544 ± 0.007</td>
+									<td>6.286</td>
+								</tr>
+								</tbody>
+							</table>
+						</div>
+							<figcaption><b>Table 1</b></figcaption>
+						</figure> -->
+						
+
+
+
+						<!-- <figure class="figure">
+							<div class="subfigures">
+								<figure class="subfigure">
+								<img src="./images/musicvae/16-bar-key+mode-lda.png" width=500px>
+								<figcaption></figcaption>
+								</figure>
+								<figure class="subfigure">
+								<img src="./images/musicvae/16-bar-key+mode-lda-centroids.png" width=500px>
+								<figcaption></figcaption>
+								</figure>
+							</div>
+							<figcaption>
+								<b>Figure 3.2</b>
+							</figcaption>
+						</figure> -->
+						<!-- <figure class="figure">
+							<img src="./images/musicvae/16-bar-composers-lda.png" width=600px>
+							<figcaption><b>Figure 3.3</b></figcaption>
+						</figure> -->
+						<!-- <figure class="figure">
+							<img src="./images/musicvae/16-bar-mode-lda.png" width=600px>
+							<figcaption><b>Figure 3.4</b></figcaption>
+						</figure> -->
+						<figure class="figure" id="figure12">
+							<div class="subfigures">
+								<figure class="subfigure">
+								<img src="./images/musicvae/16-bar-key+mode-confuse.png" width=800px>
+								<figcaption></figcaption>
+								</figure>
+								<figure class="subfigure">
+								<img src="./images/musicvae/16-bar-mode-confuse.png" width=800px>
+								<figcaption></figcaption>
+								</figure>
+								<figure class="subfigure">
+								<img src="./images/musicvae/16-bar-composer-confuse.png" width=800px>
+								<figcaption></figcaption>
+								</figure>
+							</div>
+							<figcaption>
+								<b>Figure 3.5</b>
+							</figcaption>
+						</figure>
+			</div>
+
+		    </div>
+			
+		    <!-- <div class="margin-right-block">
+					A caption for the video could go here.
+		    </div> -->
+		</div>
+
+		<div class="content-margin-container" id="discussion">
+				<div class="margin-left-block">
+				</div>
+		    <div class="main-content-block">
+						<h1>Discussion: In Response to a Multi-Pronged Hypotheses</h1>
+						<section>
+						<h2>Composer styles are linearly decodable from latents</h2>
+						<p>
+						In PianoRollVAE, composer decoding is weakest. Linearly, the latents reflect broad stylistic tendencies (e.g., dense Romantic textures vs. sparser Baroque writing) but do not separate composers reliably. This suggests that short, CNN-encoded piano-roll data structures mainly capture low-level statistics, and that true stylistic signatures are only faintly expressed in the latent geometry.
+						</p>
+						<p>
+						For ARTVAE, composer information is more clearly recoverable but not clean. The stronger decoding performance compared to PianoRollVAE indicates that the Transformer’s sequence modeling and token representation help the latent space align with stylistic dimensions, yet overlaps and confusions show that styles are only partially disentangled.
+						</p>
+						<p>
+						Across all three models, the strongest signal appears in MusicVAE, especially the 16-bar variant, where composer clusters become clearly separated under simple linear classifiers. This suggests that the latents capture higher-level patterns of harmony, phrase structure, and texture that are characteristic of individual composers. This means the model is not just memorizing local note transitions, but organizing music in a style-aware space where per-composer regions are distinguishable.
+						</p>
+						</section>
+						<section>
+						<h2>Tonal attributes in latent representations</h2>
+						<p>
+						For PianoRollVAE, tonal content is supported qualitatively through latent traversals. Varying two latent dimensions produces smooth gradients in note density and register, suggesting that pitch distribution information is encoded in simple functions. This means complex and high-level information like key is less likely to be captured in this latent, and structured tonal geometry (e.g., circle-of-fifths arrangements) is not directly demonstrated.
+					</p>
+					<p>
+						ARTVAE shows stronger and nonlinear tonal organization. Latent-slice decoding combined with autoregressive sampling reveals localized hotspots in pitch and density, indicating that tonal and temporal features are represented, albeit in a complex, nonlinear manner. Because of the lack of key and mode labels, no explicit key-decoding probe is run. However, the richer symbolic input and transformer-based attention suggest that the tonic would likely be linearly recoverable.
+					</p>
+					<p>
+						MusicVAE provides the strongest empirical validation. Using a standard key-profile estimator, tonic identity is linearly decodable with ~0.21 accuracy for 2-bar segments and ~0.35 for 16-bar inputs. Key also decodes above chance, and LDA projections reveal latent geometry that mirrors the circle of fifths. Mode alone remains difficult, near chance at 2 bars and only moderately above chance at 16 bars, consistent with the hypothesis that mode is ambiguous in short excerpts.
+						</p>
+						</section>
+						<section>
+						<h2>Architectural differences and their impact on latent encoding</h2>
+						<p>
+						The three models differ fundamentally in architecture, shaping what they encode. PianoRollVAE is CNN-based, operating on 2D binary piano-roll images. Convolution is a highly localized operation. It captures neighboring pitch/time structure but struggles with long-range dependencies and expressive symbolic cues. As a result, its latent space captures broad stylistic trends but is relatively entangled.
+					</p>
+					<p>
+						ARTVAE is Transformer-based, using REMI tokens and multi-head self-attention. The Transformer encoder models long-range relationships directly, while the autoregressive decoder uses cross-attention to integrate global latent information. This design allows the latent vector to represent piece-level attributes more effectively, improving composer decodability and producing richer tonal structure than the CNN model.
+					</p>
+					<p>
+						MusicVAE is fundamentally RNN-based, while using augmentations like hierarchical recurrent modules to model multi-bar structure. This gives it emphasis on patterned phrase-level temporal organization and enables the latent space to encode global musical attributes more robustly. The hierarchical 16-bar model especially benefits from long-context encoding, yielding the strongest structure in both composer and tonal probes.							
+						</p>
+						</section>
+						<h1>Limitations and Future Work</h1>
+						<section>
+						<p>
+						Across all three models, one limitation is scope. Each experiment probes only a narrow slice of musical structure, focusing on short excerpts, small composer subsets, and limited labeling/annotations. PianoRollVAE is constrained by its coarse representation and short temporal window, preventing deeper stylistic or tonal inference. The ARTVAE shows richer structure but lacks explicit key and mode supervision, making conclusions about tonality incomplete. MusicVAE, while the most sophisticated, is evaluated primarily on 2-bar and 16-bar formats and may not generalize to full-length works.
+						In terms of depth, all studies rely on linear probes and LDA, leaving nonlinear relationships in the latent space underexplored. Plus, the two handmade models PianoRollVAE and ARTVAE could reflect better performance with more structural depth and robustness, which could be allowed with stronger computational tools and time.
+						Future work could incorporate larger and more diverse datasets, full-length sequence modeling, and nonlinear probing. Cross-model comparisons using homogenized evaluation pipelines would further clarify how architecture shapes learned musical representations.							
+						</p>
+						</section>
+
+		    </div>
+		    <div class="margin-right-block">
+		    </div>
+		</div>
+
+		<div class="content-margin-container" id="citations">
+				<div class="margin-left-block">
+				</div>
+		    <div class="main-content-block">
+						<div class='citation' id="references" style="height:auto"><br>
+							<span style="font-size:16px">References:</span><br><br>
+							<a id="ref_1"></a>[1]
+								<a href="https://arxiv.org/pdf/2001.05494">
+								A. Valenti, A. Carta, and D. Bacciu, “Learning Style-Aware Symbolic Music Representations by Adversarial Autoencoders,”
+								</a>
+								<em>arXiv preprint</em>, arXiv:2001.05494, 2020.
+								<br><br>
+
+							<a id="ref_2"></a>[2]
+								<a href="https://arxiv.org/pdf/1906.03626">
+								R. Yang, D. Wang, Z. Wang, T. Chen, J. Jiang, and G. Xia, “Deep Music Analogy via Latent Representation Disentanglement,”
+								</a>
+								in <em>Proc. 20th International Society for Music Information Retrieval Conference (ISMIR)</em>, Delft, The Netherlands, 2019.
+								<br><br>
+
+							<a id="ref_3"></a>[3]
+								<a href="https://arxiv.org/pdf/2311.03621">
+								N. Carvalho and G. Bernardes, “Exploring Latent Spaces of Tonal Music using Variational Autoencoders,”
+								</a>
+								<em>arXiv preprint</em>, arXiv:2311.03621, 2023.
+								<br><br>
+
+							<a id="ref_4"></a>[4]
+								<a href="https://arxiv.org/pdf/1803.05428">
+									A. Roberts, J. Engel, C. Raffel, C. Hawthorne, and D. Eck, “A Hierarchical Latent Vector Model for Learning Long-Term Structure in Music,”
+								</a>
+								in <em>Proc. 2018 International Conference on Machine Learning (ICML)</em>, Stockholm, Sweden, 2018.
+								<br><br>
+
+							<a id="ref_5"></a>[5]
+								<a href="https://arxiv.org/abs/1206.6392">
+								N. Boulanger-Lewandowski, Y. Bengio, and P. Vincent, “Modeling Temporal Dependencies in High-Dimensional Sequences: Application to Polyphonic Music Generation and Transcription,”
+								</a>
+								in <em>Proc. 29th International Conference on Machine Learning (ICML)</em>, Edinburgh, UK, 2012.
+								<br><br>
+
+							<a id="ref_6"></a>[6]
+								<a href="https://arxiv.org/pdf/1711.02520.pdf">
+								J. Pons, O. Nieto, M. Prockup, E. Schmidt, A. Ehmann, and X. Serra, “END-TO-END Learning for Music Audio Tagging at Scale,”
+								</a>
+								in <em>Proc. 19th International Society for Music Information Retrieval Conference (ISMIR)</em>, Paris, France, 2018.
+								<br><br>
+
+
+							<a id="ref_7"></a>[7]
+								<a href="https://arxiv.org/abs/2008.07122">
+								Z. Wang, D. Wang, Y. Zhang, and G. Xia, “Learning Interpretable Representation for Controllable Polyphonic Music Generation,”
+								</a>
+								in <em>Proc. 21st International Society for Music Information Retrieval Conference (ISMIR)</em>, Montréal, Canada, 2020.
+								<br><br>
+
+							<a id="ref_8"></a>[8]
+								<a href="https://www.nime.org/proceedings/2019/nime2019_paper059.pdf">
+								R. Yang, T. Chen, Y. Zhang, and G. Xia, “Inspecting and Interacting with Meaningful Music Representations using VAE,”
+								</a>
+								in <em>Proc. New Interfaces for Musical Expression (NIME ’19)</em>, Porto Alegre, Brazil, 2019.
+								<br><br>
+
+							<a id="ref_9"></a>[9]
+								<a href="https://humrec.github.io/publication/prvulovic-umap-2022/prvulovic-umap-2022.pdf">
+								D. Prvulovic, R. Vogl, and P. Knees, “ReStyle-MusicVAE: Enhancing User Control of Deep Generative Music Models with Expert Labeled Anchors,”
+								</a>
+								in <em>Adjunct Proc. of the 30th ACM Conference on User Modeling, Adaptation and Personalization (UMAP ’22 Adjunct)</em>, Barcelona, Spain, 2022. DOI: 10.1145/3511047.3536412.
+								<br><br>
+
+							<a id="ref_10"></a>[10]
+								<a href="https://repositori.upf.edu/bitstreams/9eed935a-aa7f-4cf6-a803-103389d66369/download">
+								P. Tovstogan, X. Serra, and D. Bogdanov, “Visualization of Deep Audio Embeddings for Music Exploration and Rediscovery,”
+								</a>
+								in <em>Proc. 19th Sound and Music Computing Conference (SMC)</em>, Saint-Étienne, France, 2022.
+								<br><br>
+
+							<a id="ref_11"></a>[11]
+								<a href="https://arxiv.org/pdf/2010.07061">
+							    Q. Kong, B. Li, J. Chen, and Y. Wang, “GiantMIDI-Piano: A Large-Scale MIDI Dataset for Classical Piano Music,”
+								</a>
+								arXiv preprint arXiv:2010.07061, 2020.
+								<br><br>
+
+
+
+
+							
+						</div>
+		    </div>
+		    <div class="margin-right-block">
+            <!-- margin notes for reference block here -->
+		    </div>
+		</div>
+
+	</body>
+
+</html>

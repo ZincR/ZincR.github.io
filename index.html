@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ning Zhang</title>
+<meta name="description" content="Ning Zhang, M.Eng. student at MIT CSAIL in the HCI Engineering Lab. Generative 3D, digital fabrication and XR interaction.">
+<meta property="og:title" content="Ning Zhang">
+<meta property="og:description" content="Generative 3D, digital fabrication and XR interaction. MIT CSAIL, HCI Engineering Lab.">
+<meta property="og:image" content="assets/img/research/physxr.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="home" href="./">Ning Zhang</a>
+  <nav>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="design.html">Design</a>
+    <a href="#beyond">Beyond research</a>
+    <a href="cv.pdf">CV</a>
+  </nav>
+</header>
+
+<div class="intro">
+  <img src="assets/img/me.jpg" width="600" height="600" alt="Portrait of Ning Zhang">
+  <div>
+    <p>I am an M.Eng. student at MIT in the <a href="https://hcie.csail.mit.edu/">HCI Engineering Lab</a> at CSAIL, advised by Prof. Stefanie Mueller. I build tools that make 3D creation more accessible and more versatile: generative models that account for physics and fabrication, and XR interfaces that let people show their intent instead of describing it.</p>
+    <p>Before this, I completed a dual S.B. at MIT in AI and Decision Making and in Architecture Design (2025).</p>
+    <p class="links"><a href="cv.pdf">CV</a> <a href="mailto:ningrz@mit.edu">Email</a> <a href="https://github.com/ZincR">GitHub</a> <a href="https://www.linkedin.com/in/ningzhang0/">LinkedIn</a></p>
+    <!-- TODO: add Google Scholar to the links above when ready -->
+  </div>
+</div>
+
+<section id="research">
+  <h2>Research</h2>
+
+  <article class="work">
+    <div class="bento">
+      <video class="loop" src="assets/video/physxr-loop.mp4" poster="assets/video/physxr-poster.jpg" autoplay muted loop playsinline aria-label="A 3D-printed hook from PhysXR holding a metal pitcher"></video>
+      <img src="assets/img/research/physxr-xr.jpg" width="960" height="540" loading="lazy" alt="Placing a generated hook in XR">
+      <img src="assets/img/research/physxr-soap.jpg" width="960" height="540" loading="lazy" alt="A printed soap holder in use above a sink">
+    </div>
+    <img class="strip" src="assets/img/research/physxr.jpg" width="1600" height="424" loading="lazy" alt="PhysXR workflow: generation, demonstration, simulation, optimization, fabrication">
+    <div class="info">
+      <div class="head">
+        <h3>PhysXR: Authoring Structurally Valid 3D Models by In-Situ Demonstration in XR</h3>
+        <p class="muted">Under review</p>
+        <p class="links"><a href="assets/video/physxr-video.mp4">Video</a></p>
+      </div>
+      <div class="text">
+        <p class="muted">Faraz Faruqi, <b>Ning Zhang</b>, Demircan Tas, Clément Jambon, Mina Konaković Luković, Stefanie Mueller, Xun Qian, David Kim, Ruofei Du</p>
+        <p>Generated 3D models look right but often break once printed. In PhysXR, users place a generated model in its real context and demonstrate how they will use it; a vision-language model turns the demonstration into the anchor and load regions that a physics optimizer needs to strengthen the geometry. Across 300 objects, predicted conditions matched expert annotations with 89% voxel-level accuracy, and demonstrating reduced workload by about 40% compared with painting the regions by hand.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="work">
+    <div class="bento">
+      <video class="loop" src="assets/video/mixr-loop.mp4" poster="assets/video/mixr-poster.jpg" autoplay muted loop playsinline aria-label="Arranging captured parts of a dragon, teapot and bunny in XR"></video>
+      <img src="assets/img/research/mixr-paint.jpg" width="960" height="540" loading="lazy" alt="Painting a captured bunny to keep or discard regions">
+      <img src="assets/img/research/mixr-bookends.jpg" width="960" height="540" loading="lazy" alt="Printed corgi bookends made with MiXR">
+    </div>
+    <img class="strip" src="assets/img/research/mixr.jpg" width="1600" height="385" loading="lazy" alt="MiXR: arranging parts, generating a unified model, and viewing it next to the original objects">
+    <div class="info">
+      <div class="head">
+        <h3>MiXR: Harvesting and Recomposing Geometry from Real-World Objects for In-Situ 3D Design</h3>
+        <p class="muted">DIS 2026 Poster, arXiv 2026</p>
+        <p class="links"><a href="https://arxiv.org/abs/2605.09620">arXiv</a> <a href="assets/video/mixr-video.mp4">Video</a></p>
+      </div>
+      <div class="text">
+        <p class="muted">Demircan Tas, Faraz Faruqi, <b>Ning Zhang</b>, Arthur Caetano, Dingning Cao, Niccolò G. Meniconi, Oğuz Arslan, Misha Sra, Ruofei Du, Stefanie Mueller, Mustafa Doga Dogan</p>
+        <p>Users capture objects around them in XR, paint the parts they want to keep, and arrange those parts by hand; a 3D generative model then fuses the arrangement into one coherent model, without retraining. Compared with a vision-language-model baseline, participants rated their designs significantly closer to the target and felt more in control.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="work">
+    <div class="bento">
+      <video class="loop" src="assets/video/instructmesh-loop.mp4" poster="assets/video/instructmesh-poster.jpg" autoplay muted loop playsinline aria-label="Handling and filling a printed dragon mug made with InstructMesh"></video>
+      <img src="assets/img/research/instructmesh-glasses.jpg" width="960" height="540" loading="lazy" alt="Selecting the lens region of generated butterfly glasses">
+      <img src="assets/img/research/instructmesh-octopus.jpg" width="960" height="540" loading="lazy" alt="A printed octopus dispenser pouring into glasses">
+    </div>
+    <img class="strip" src="assets/img/research/instructmesh.jpg" width="1600" height="399" loading="lazy" alt="InstructMesh: prompt, generate, edit, review, fabricate">
+    <div class="info">
+      <div class="head">
+        <h3>InstructMesh: Selective Refinement of Generative 3D Models for Fabrication</h3>
+        <p class="muted">UIST 2026</p>
+        <p class="links"><a href="https://doi.org/10.1145/3830398.3830647">Paper</a> <a href="assets/video/instructmesh-video.mp4">Video</a></p>
+      </div>
+      <div class="text">
+        <p class="muted">Faraz Faruqi, Ahmed Katary, Demircan Tas, Theresa Hradilak, <b>Ning Zhang</b>, Jiaji Li, Fabian Manhardt, Martin Nisser, Vrushank Phadnis, Ruofei Du, Federico Tombari, Megan Hofmann, Stefanie Mueller</p>
+        <p>Generative models often produce fabrication flaws, like a mug with a sealed lid. Users highlight the region and describe the fix, and InstructMesh applies a matching edit operation in the model's latent space before re-decoding a valid surface.</p>
+        <p><b>My part:</b> ran the formative study behind a taxonomy of nine fabrication flaws, derived the six edit operations, and designed the user study, in which novices repaired about 90% of flaws.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="work">
+    <img class="strip" src="assets/img/research/mechstyle.jpg" width="1600" height="489" loading="lazy" alt="MechStyle: stylized printed glasses, pill box, utensil grip and lampshade">
+    <div class="pair">
+      <img style="flex-grow:1.55" src="assets/img/research/mechstyle-stress.jpg" width="1200" height="774" loading="lazy" alt="Stylized models next to their stress simulations">
+      <img style="flex-grow:2.31" src="assets/img/research/mechstyle-loop.jpg" width="1400" height="605" loading="lazy" alt="The MechStyle loop of stylization and simulation">
+    </div>
+    <div class="info">
+      <div class="head">
+        <h3>MechStyle: Augmenting Generative AI with Mechanical Simulation to Create Stylized and Structurally Viable 3D Models</h3>
+        <p class="muted">SCF 2025, contributor</p>
+        <p class="links"><a href="https://arxiv.org/abs/2509.20571">arXiv</a></p>
+      </div>
+      <div class="text">
+        <p class="muted">Faraz Faruqi, Amira Abdel-Rahman, Leandra Tejedor, Martin Nisser, Jiaji Li, Vrushank Phadnis, Varun Jampani, Neil Gershenfeld, Megan Hofmann, Stefanie Mueller</p>
+        <p>Stylizing a printable model with generative AI changes its geometry and can make it fragile. MechStyle feeds stress from a mechanical simulation back into the stylization loop so that high-stress regions change less: 80 to 100% of models stay structurally viable, compared with about a quarter without it.</p>
+        <p><b>My contribution:</b> led the technical evaluation across 30 models and 12 system configurations, showing that simulating only when high-stress regions change keeps every model viable at much lower runtime.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="current">
+  <h2>In progress</h2>
+
+  <article class="work">
+    <div class="bento">
+      <video class="loop" src="assets/video/unigen-loop.mp4" poster="assets/video/unigen-poster.jpg" autoplay muted loop playsinline aria-label="Posing a claw of a generated crab in XR"></video>
+      <img src="assets/img/research/unigen-select.jpg" width="960" height="540" loading="lazy" alt="Selecting the claw of a generated crab">
+      <img src="assets/img/research/unigen-crab.jpg" width="960" height="540" loading="lazy" alt="The articulated crab in a room">
+    </div>
+    <div class="info">
+      <div class="head">
+        <h3>UniGen</h3>
+        <p class="muted">2026</p>
+        <p class="links"><a href="assets/video/unigen-video.mp4">Demo</a></p>
+      </div>
+      <div class="text">
+        <p>An XR interface for making generated objects move: users cut a generated model into parts with a volumetric brush and join the parts with print-in-place joints.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="work">
+    <img class="strip" src="assets/img/research/loud-and-proud.jpg" width="1600" height="411" loading="lazy" alt="Loud and Proud pipeline from text prompt to printed bell, with a sound simulator scoring pitch">
+    <img class="strip" src="assets/img/research/loud-and-proud-bell.jpg" width="1600" height="338" loading="lazy" alt="How the simulator predicts a bronze bell: cubes, solid wall, vibration modes, strike sound">
+    <div class="info">
+      <div class="head">
+        <h3>Loud and Proud: 3D Objects That Ring the Note You Ask For</h3>
+        <p class="muted">2026</p>
+      </div>
+      <div class="text">
+        <p>A fast modal sound simulator coupled to a 3D generator (TRELLIS), so a generated object can be reshaped until it rings a target pitch. The simulator now predicts a bronze bell's main pitch within 5 cents of an exact finite-element reference, down from 64.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="work item">
+    <div class="head">
+      <h3>SLATCAD</h3>
+      <p class="muted">2026</p>
+    </div>
+    <p>Co-designs a generated 3D model with exact, printable CAD joints: it adds material where a joint needs it, optimizes that material together with the joint's parameters, and restyles the result so the joint takes on the object's own style.</p>
+  </article>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid2">
+    <article class="card">
+      <a href="https://zincr.github.io/ScrapShell/web/"><img src="assets/img/projects/scrap-shells.jpg" width="1200" height="800" loading="lazy" alt="Offcut panels and the resulting shell"></a>
+      <h3>Scrap Shells: Planar Hexagonal Shells from a Stock of Irregular Offcuts</h3>
+      <p class="muted">MIT 6.8410</p>
+      <p>Adapts planar-hexagonal meshing so a stock of irregular scraps shapes the panel layout; on the test shell, all 224 planar panels are each cut from their own offcut.</p>
+      <p class="links"><a href="https://zincr.github.io/ScrapShell/web/">Viewer</a> <a href="https://github.com/ZincR/ScrapShell">Code</a> <a href="assets/pdf/scrap-shells.pdf">Report</a></p>
+    </article>
+    <article class="card">
+      <a href="music-vae/"><img src="assets/img/projects/hidden-score.jpg" width="1200" height="800" loading="lazy" alt="A piano roll and its reconstruction by the VAE"></a>
+      <h3>The Hidden Score: Analyzing Latent Representations in Music VAEs</h3>
+      <p class="muted">MIT 6.7960, with Matthew Zhao and Jeffrey Kwon</p>
+      <p>Probes three music VAEs and finds that composer style is linearly decodable from their latent spaces and that key is strongly organized in them, with audio interpolations from Debussy to Bach.</p>
+      <p class="links"><a href="music-vae/">Blog post</a></p>
+    </article>
+    <article class="card">
+      <a href="assets/pdf/pointseg-slides.pdf"><img src="assets/img/projects/pointseg.jpg" width="1200" height="800" loading="lazy" alt="A chair point cloud with matched parts in color"></a>
+      <h3>PointSeg: Point Cloud Pattern Matching for 3D Segmentation</h3>
+      <p class="muted">MIT 6.5320</p>
+      <p>Training-free part segmentation: matches a point cloud against a library of labeled parts using exact and (1+ε)-approximate directed Hausdorff distance.</p>
+      <p class="links"><a href="assets/pdf/pointseg-slides.pdf">Slides</a></p>
+    </article>
+    <article class="card">
+      <a href="assets/pdf/sciml-plate-slides.pdf"><img src="assets/img/projects/sciml.jpg" width="1200" height="800" loading="lazy" alt="Plate displacement fields from three models"></a>
+      <h3>Modeling Post-Impact Vibrations of a Thin Plate with SciML</h3>
+      <p class="muted">MIT 6.7320</p>
+      <p>A physics-informed neural ODE learns a correction that lets a cheap low-order modal model reproduce a high-order plate simulation, a step toward fast sound synthesis.</p>
+      <p class="links"><a href="assets/pdf/sciml-plate-slides.pdf">Slides</a></p>
+    </article>
+    <article class="card">
+      <a href="assets/pdf/select3d.pdf"><img src="assets/img/projects/select3d.jpg" width="1200" height="800" loading="lazy" alt="Generated figurines with a selected part highlighted"></a>
+      <h3>Select3d: Sub-component Recognition and Selection of Generated 3D Models</h3>
+      <p class="muted">MIT 6.4300 and 6.S058, with Sanjana Mupparaju</p>
+      <p>Selects part of a generated 3D model by name: YOLOv9-seg and LLaVA choose a 2D mask, which is ray-cast back onto the mesh.</p>
+      <p class="links"><a href="assets/pdf/select3d.pdf">Report</a></p>
+    </article>
+    <article class="card">
+      <a href="assets/pdf/mesh-simplification-slides.pdf"><img src="assets/img/projects/mesh-simplification.jpg" width="1200" height="800" loading="lazy" alt="Wireframe teapot in the simplification tool"></a>
+      <h3>Customizable Mesh Simplification</h3>
+      <p class="muted">MIT 6.4400</p>
+      <p>An interactive OpenGL tool that compares quadric edge collapse, vertex decimation and vertex clustering side by side, with ray-cast selection for simplifying only part of a mesh.</p>
+      <p class="links"><a href="https://github.com/ZincR/Decimator">Code</a> <a href="assets/pdf/mesh-simplification-slides.pdf">Slides</a></p>
+    </article>
+    <article class="card">
+      <a href="assets/pdf/osees-slides.pdf"><img src="assets/img/projects/osees.jpg" width="1200" height="800" loading="lazy" alt="A nest of rings fitted inside a three-pronged scaffold"></a>
+      <h3>o'SEES: Optimal Structures Embedded within Existing Scaffolding</h3>
+      <p class="muted">MIT 4.450, with Noble Harasha</p>
+      <p>Computational design of nest-like structures built from a fixed inventory of sticks and fitted inside an existing scaffold.</p>
+      <p class="links"><a href="assets/pdf/osees-slides.pdf">Slides</a></p>
+    </article>
+    <article class="card">
+      <img src="assets/img/projects/south-africa.jpg" width="1200" height="800" loading="lazy" alt="Charts of first-language distribution in six South African cities, 1996">
+      <h3>Shift of Spoken Languages in South Africa, 1976 to 2022</h3>
+      <p class="muted">MIT 11.188, with Arusha Nirvan and Amira Ravshanova</p>
+      <p>Maps how urbanization, politics and census practice reshaped the languages of South African youth, using census data from 1996 to 2022.</p>
+    </article>
+  </div>
+  <p class="also muted">Also: multilingual legal-document summarization (6.8611), Cambridge bus-route optimization (6.C57), and fairness in AI decision-making (6.3950).</p>
+</section>
+
+<section id="design">
+  <h2>Design</h2>
+  <div class="grid3">
+    <a class="card" href="design.html"><img src="assets/img/design/octet.jpg" width="900" height="600" loading="lazy" alt="The Octet, studio model"><h3>The Octet</h3><p class="muted">2024</p></a>
+    <a class="card" href="design.html"><img src="assets/img/design/singapore-port-hub.jpg" width="900" height="600" loading="lazy" alt="Singapore Port Hub, rendering"><h3>Singapore Port Hub</h3><p class="muted">2022</p></a>
+    <a class="card" href="design.html"><img src="assets/img/design/synesthetic-school.jpg" width="825" height="550" loading="lazy" alt="A Synesthetic School, rendering"><h3>A Synesthetic School</h3><p class="muted">2022</p></a>
+    <a class="card" href="design.html"><img src="assets/img/design/root-bags.jpg" width="900" height="600" loading="lazy" alt="The Root Bags, folded paper bag"><h3>The Root Bags</h3><p class="muted">2020, Red Dot Award: Design Concept</p></a>
+    <a class="card" href="design.html"><img src="assets/img/design/billow.jpg" width="900" height="600" loading="lazy" alt="The Billow, bamboo gridshell"><h3>The Billow</h3><p class="muted">2022</p></a>
+    <a class="card" href="design.html"><img src="assets/img/design/orivilion.jpg" width="900" height="600" loading="lazy" alt="Orivilion, origami pavilion detail"><h3>Orivilion</h3><p class="muted">2020</p></a>
+  </div>
+  <p class="more"><a href="design.html">All design work</a></p>
+</section>
+
+<section id="beyond">
+  <h2>Beyond research</h2>
+  <div class="grid2">
+    <article class="card">
+      <a href="https://brassrat.mit.edu/2025/"><img src="assets/img/beyond/ringcomm.jpg" width="720" height="480" loading="lazy" alt="On stage in Kresge Auditorium at the 2025 Brass Rat premiere"></a>
+      <h3>MIT Class of 2025 Ring Committee</h3>
+      <p class="muted">Artist and Vice Premiere Chair</p>
+      <p>Designed the Class of 2025 Brass Rat with the committee and helped run its premiere in Kresge Auditorium.</p>
+      <p class="links"><a href="https://brassrat.mit.edu/2025/">The 2025 Brass Rat</a></p>
+    </article>
+    <article class="card">
+      <a href="https://www.youtube.com/@mitvgo"><img src="assets/img/beyond/vgo.jpg" width="720" height="480" loading="lazy" alt="MIT Video Game Orchestra string section performing"></a>
+      <h3>MIT Video Game Orchestra</h3>
+      <p class="muted">Concertmaster, violin and viola, three years</p>
+      <p>A student-led orchestra that performs original arrangements of video game and film music. Photo courtesy of MIT VGO.</p>
+      <p class="links"><a href="https://www.youtube.com/@mitvgo">YouTube</a></p>
+    </article>
+  </div>
+</section>
+
+<footer>ningrz [at] mit [dot] edu<br>Last updated November 2026</footer>
+
+</div>
+<script>
+// Play looping videos only while visible; respect reduced-motion settings.
+(function(){
+  var vids=document.querySelectorAll('video.loop');
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){vids.forEach(function(v){v.removeAttribute('autoplay');v.pause();});return;}
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){});}else{e.target.pause();}});},{threshold:0.1});
+  vids.forEach(function(v){io.observe(v);});
+})();
+</script>
+</body>
+</html>
