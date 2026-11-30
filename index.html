@@ -41,8 +41,8 @@
   <article class="work">
     <div class="bento">
       <video class="loop" src="assets/video/physxr-loop.mp4" poster="assets/video/physxr-poster.jpg" autoplay muted loop playsinline aria-label="A 3D-printed hook from PhysXR holding a metal pitcher"></video>
-      <img src="assets/img/research/physxr-xr.jpg" width="960" height="540" loading="lazy" alt="Placing a generated hook in XR">
-      <img src="assets/img/research/physxr-soap.jpg" width="960" height="540" loading="lazy" alt="A printed soap holder in use above a sink">
+      <a href="assets/img/research/physxr-workflow.jpg"><img src="assets/img/research/physxr-workflow.jpg" width="1600" height="773" loading="lazy" alt="Illustration of the PhysXR workflow: generation, demonstration or painting of boundary conditions in XR, and optimization"></a>
+      <a href="assets/img/research/physxr-paradigms.jpg"><img src="assets/img/research/physxr-paradigms.jpg" width="1600" height="556" loading="lazy" alt="Illustration of three ways to specify boundary conditions: desktop, XR painting and XR demonstration"></a>
     </div>
     <img class="strip" src="assets/img/research/physxr.jpg" width="1600" height="424" loading="lazy" alt="PhysXR workflow: generation, demonstration, simulation, optimization, fabrication">
     <div class="info">
@@ -61,10 +61,10 @@
   <article class="work">
     <div class="bento">
       <video class="loop" src="assets/video/mixr-loop.mp4" poster="assets/video/mixr-poster.jpg" autoplay muted loop playsinline aria-label="Arranging captured parts of a dragon, teapot and bunny in XR"></video>
-      <img src="assets/img/research/mixr-paint.jpg" width="960" height="540" loading="lazy" alt="Painting a captured bunny to keep or discard regions">
-      <img src="assets/img/research/mixr-bookends.jpg" width="960" height="540" loading="lazy" alt="Printed corgi bookends made with MiXR">
+      <a href="assets/img/research/mixr-composition.jpg"><img src="assets/img/research/mixr-composition.jpg" width="822" height="867" loading="lazy" alt="Illustration comparing ways to compose a building-block design: text prompts, image composition and MiXR"></a>
+      <a href="assets/img/research/mixr-recompose.jpg"><img src="assets/img/research/mixr-recompose.jpg" width="1600" height="975" loading="lazy" alt="Illustration of rotating, translating and scaling captured parts into a composition"></a>
     </div>
-    <img class="strip" src="assets/img/research/mixr.jpg" width="1600" height="385" loading="lazy" alt="MiXR: arranging parts, generating a unified model, and viewing it next to the original objects">
+    <img class="strip" src="assets/img/research/mixr.jpg" width="2400" height="288" loading="lazy" alt="MiXR in six steps: real objects, capture in XR, paint regions, arrange parts, generate a unified model, view it in place">
     <div class="info">
       <div class="head">
         <h3>MiXR: Harvesting and Recomposing Geometry from Real-World Objects for In-Situ 3D Design</h3>
@@ -81,8 +81,8 @@
   <article class="work">
     <div class="bento">
       <video class="loop" src="assets/video/instructmesh-loop.mp4" poster="assets/video/instructmesh-poster.jpg" autoplay muted loop playsinline aria-label="Handling and filling a printed dragon mug made with InstructMesh"></video>
-      <img src="assets/img/research/instructmesh-glasses.jpg" width="960" height="540" loading="lazy" alt="Selecting the lens region of generated butterfly glasses">
-      <img src="assets/img/research/instructmesh-octopus.jpg" width="960" height="540" loading="lazy" alt="A printed octopus dispenser pouring into glasses">
+      <a href="assets/img/research/instructmesh-system.jpg"><img src="assets/img/research/instructmesh-system.jpg" width="1024" height="344" loading="lazy" alt="InstructMesh system overview: encode, decode, find flaws, edit the latent voxels, fabricate"></a>
+      <a href="assets/img/research/instructmesh-operations.jpg"><img src="assets/img/research/instructmesh-operations.jpg" width="1600" height="519" loading="lazy" alt="Illustration of the six voxel edit operations: extrude, expand, fill, trim, erode, flatten"></a>
     </div>
     <img class="strip" src="assets/img/research/instructmesh.jpg" width="1600" height="399" loading="lazy" alt="InstructMesh: prompt, generate, edit, review, fabricate">
     <div class="info">
@@ -123,27 +123,18 @@
 <section id="current">
   <h2>In progress</h2>
 
-  <article class="work">
-    <div class="bento">
-      <video class="loop" src="assets/video/unigen-loop.mp4" poster="assets/video/unigen-poster.jpg" autoplay muted loop playsinline aria-label="Posing a claw of a generated crab in XR"></video>
-      <img src="assets/img/research/unigen-select.jpg" width="960" height="540" loading="lazy" alt="Selecting the claw of a generated crab">
-      <img src="assets/img/research/unigen-crab.jpg" width="960" height="540" loading="lazy" alt="The articulated crab in a room">
-    </div>
-    <div class="info">
-      <div class="head">
-        <h3>UniGen</h3>
-        <p class="muted">2026</p>
-        <p class="links"><a href="assets/video/unigen-video.mp4">Demo</a></p>
-      </div>
-      <div class="text">
-        <p>An XR interface for making generated objects move: users cut a generated model into parts with a volumetric brush and join the parts with print-in-place joints.</p>
-      </div>
+  <article class="work solo">
+    <video class="loop" src="assets/video/unigen-loop.mp4" poster="assets/video/unigen-poster.jpg" autoplay muted loop playsinline aria-label="Posing a claw of a generated crab in XR"></video>
+    <div class="head">
+      <h3>UniGen</h3>
+      <p class="muted">2026</p>
+      <p>An XR interface for making generated objects move: users cut a generated model into parts with a volumetric brush and join the parts with print-in-place joints.</p>
+      <p class="links"><a href="assets/video/unigen-video.mp4">Demo</a></p>
     </div>
   </article>
 
   <article class="work">
     <img class="strip" src="assets/img/research/loud-and-proud.jpg" width="1600" height="411" loading="lazy" alt="Loud and Proud pipeline from text prompt to printed bell, with a sound simulator scoring pitch">
-    <img class="strip" src="assets/img/research/loud-and-proud-bell.jpg" width="1600" height="338" loading="lazy" alt="How the simulator predicts a bronze bell: cubes, solid wall, vibration modes, strike sound">
     <div class="info">
       <div class="head">
         <h3>Loud and Proud: 3D Objects That Ring the Note You Ask For</h3>
@@ -189,14 +180,14 @@
       <p class="links"><a href="assets/pdf/pointseg-slides.pdf">Slides</a></p>
     </article>
     <article class="card">
-      <a href="assets/pdf/sciml-plate-slides.pdf"><img src="assets/img/projects/sciml.jpg" width="1200" height="800" loading="lazy" alt="Plate displacement fields from three models"></a>
+      <a href="assets/pdf/sciml-plate-slides.pdf"><img src="assets/img/projects/sciml.jpg" width="1200" height="800" loading="lazy" alt="A vibrating thin plate, shown as a 3D displacement surface"></a>
       <h3>Modeling Post-Impact Vibrations of a Thin Plate with SciML</h3>
       <p class="muted">MIT 6.7320</p>
       <p>A physics-informed neural ODE learns a correction that lets a cheap low-order modal model reproduce a high-order plate simulation, a step toward fast sound synthesis.</p>
       <p class="links"><a href="assets/pdf/sciml-plate-slides.pdf">Slides</a></p>
     </article>
     <article class="card">
-      <a href="assets/pdf/select3d.pdf"><img src="assets/img/projects/select3d.jpg" width="1200" height="800" loading="lazy" alt="Generated figurines with a selected part highlighted"></a>
+      <a href="assets/pdf/select3d.pdf"><img src="assets/img/projects/select3d.jpg" width="1200" height="800" loading="lazy" alt="A generated boat split into segments, and the chimney selected by name"></a>
       <h3>Select3d: Sub-component Recognition and Selection of Generated 3D Models</h3>
       <p class="muted">MIT 6.4300 and 6.S058, with Sanjana Mupparaju</p>
       <p>Selects part of a generated 3D model by name: YOLOv9-seg and LLaVA choose a 2D mask, which is ray-cast back onto the mesh.</p>
@@ -217,7 +208,7 @@
       <p class="links"><a href="assets/pdf/osees-slides.pdf">Slides</a></p>
     </article>
     <article class="card">
-      <img src="assets/img/projects/south-africa.jpg" width="1200" height="800" loading="lazy" alt="Charts of first-language distribution in six South African cities, 1996">
+      <img src="assets/img/projects/south-africa.jpg" width="1200" height="800" loading="lazy" alt="Map of dominant home languages across South African municipalities, 1996">
       <h3>Shift of Spoken Languages in South Africa, 1976 to 2022</h3>
       <p class="muted">MIT 11.188, with Arusha Nirvan and Amira Ravshanova</p>
       <p>Maps how urbanization, politics and census practice reshaped the languages of South African youth, using census data from 1996 to 2022.</p>
@@ -249,7 +240,7 @@
 <section id="design">
   <h2>Design</h2>
   <div class="grid3">
-    <a class="card" href="design.html"><img src="assets/img/design/octet.jpg" width="900" height="600" loading="lazy" alt="The Octet, studio model"><h3>The Octet</h3><p class="muted">2024</p></a>
+    <a class="card" href="design.html"><img src="assets/img/design/octet.jpg" width="900" height="600" loading="lazy" alt="The Octet, axonometric drawing for Rio de Janeiro"><h3>The Octet</h3><p class="muted">2024</p></a>
     <a class="card" href="design.html"><img src="assets/img/design/singapore-port-hub.jpg" width="900" height="600" loading="lazy" alt="Singapore Port Hub, rendering"><h3>Singapore Port Hub</h3><p class="muted">2022</p></a>
     <a class="card" href="design.html"><img src="assets/img/design/synesthetic-school.jpg" width="825" height="550" loading="lazy" alt="A Synesthetic School, rendering"><h3>A Synesthetic School</h3><p class="muted">2022</p></a>
     <a class="card" href="design.html"><img src="assets/img/design/root-bags.jpg" width="900" height="600" loading="lazy" alt="The Root Bags, folded paper bag"><h3>The Root Bags</h3><p class="muted">2020, Red Dot Award: Design Concept</p></a>
