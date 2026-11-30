@@ -9,11 +9,11 @@ Plain HTML/CSS with no build step. Edit `index.html` / `design.html` directly.
 4. The site is live at `https://zincr.github.io` within a minute or two.
 
 ## Still to fill in (search for `TODO` in the HTML)
-- Google Scholar URL
 - PhysXR paper link once public
 - Paper videos (embed from YouTube/Vimeo instead of committing large files)
 
 ## Layout
+- `favicon.ico`, `apple-touch-icon.png`, `assets/favicon-*.png`: the ZincR logo, squared (source: `05_about/logo-square-1024.png`)
 - `cv.pdf`: web copy of your CV with the phone number removed (original is in `05_about/`)
 - `assets/img/research/` — wide teaser strips (Figure 1 of each paper)
 - `assets/img/projects/` — 3:2 thumbnails for course projects
