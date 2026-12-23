@@ -14,7 +14,7 @@ Plain HTML/CSS with no build step. Edit `index.html` / `design.html` directly.
 
 ## Layout
 - `favicon.ico`, `apple-touch-icon.png`, `assets/favicon-*.png`: the ZincR logo, squared (source: `05_about/logo-square-1024.png`)
-- `cv.pdf`: web copy of your CV with the phone number removed (original is in `05_about/`)
+- `cv.pdf`: web copy of the two-page academic CV, compiled from `00_original-materials/Ning_Zhang_CV.tex` with the phone line removed
 - `assets/img/research/` — wide teaser strips (Figure 1 of each paper)
 - `assets/img/projects/` — 3:2 thumbnails for course projects
 - `assets/img/design/` — 3:2 tiles for design.html
